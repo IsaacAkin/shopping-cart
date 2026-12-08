@@ -9,7 +9,7 @@ export default function Shop() {
     return selectedItems ? JSON.parse(selectedItems) : [];
   });
 
-  const quantity = cart.reduce((accumulator, item) => accumulator + item.itemCount, 0);
+  const quantity = cart.reduce((sum, items) => sum + items.itemCount, 0);
 
   return (
     <div className="app">

@@ -1,5 +1,15 @@
 import '../styles/styles.css';
+import { Navbar } from './utils';
 
 export default function Home() {
-  return <h1>Shopping Cart</h1>
+  const selectedItems = localStorage.getItem('cart');
+  const cart = selectedItems ? JSON.parse(selectedItems) : [];
+  const quantity = cart.reduce((sum, items) => sum + items.itemCount, 0);
+
+  return (
+    <>
+      <Navbar cartItems={quantity} />
+      <h1>Shopping Cart</h1>
+    </>
+  )
 }
