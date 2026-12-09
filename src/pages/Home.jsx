@@ -1,5 +1,5 @@
 import '../styles/styles.css';
-import { Navbar } from '../components/utils.jsx';
+import Navbar from '../components/Navbar';
 
 export default function Home() {
   const selectedItems = localStorage.getItem('cart');

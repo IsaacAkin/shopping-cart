@@ -1,6 +1,6 @@
 import '../styles/styles.css';
-import { Basket } from "../components/utils.jsx";
-import { Navbar } from "../components/utils.jsx";
+import Basket from "../components/Basket";
+import Navbar from "../components/Navbar";
 import { useEffect, useState } from "react";
 
 export default function Cart() {

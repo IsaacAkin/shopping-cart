@@ -1,5 +1,5 @@
 import '../styles/styles.css';
-import { MainContent } from "../components/utils.jsx";
+import MainContent from "../components/MainContent";
 import { useState, useEffect } from "react";
 import { useOutletContext } from "react-router";
 

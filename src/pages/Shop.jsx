@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { Outlet } from 'react-router';
-import { Navbar, ShopNavbar } from "../components/utils.jsx";
+import Navbar from "../components/Navbar";
+import ShopNavbar from "../components/ShopNavbar";
 import '../styles/styles.css';
 
 export default function Shop() {
