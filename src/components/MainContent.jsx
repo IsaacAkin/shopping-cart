@@ -10,6 +10,23 @@ function ItemCard({ id, title, price, category, imageSrc, onClick }) {
     function decreaseItemCount() {
         itemCount > 1 && setItemCount(itemCount - 1);
     }
+    
+    function handleItemCount(e) {
+        if (isNaN(e.target.value)) return; // doesn't allow strings or symbols to be entered
+        
+        if (e.target.value <= 0) {
+            setItemCount(0);
+        } else {
+            setItemCount(Number(e.target.value));
+        }
+    }
+    
+    function resetItemCount() {
+        // doesn't allow an item to be added to the cart with an itemCount of 0
+        if (itemCount === 0) {
+            setItemCount(1);
+        }
+    }
 
     return (
         <div className="item-card" style={{ border: '1px solid black ', padding: '10px' }}>
@@ -21,7 +38,11 @@ function ItemCard({ id, title, price, category, imageSrc, onClick }) {
                 <p>£{price}</p>
                 <span className="toggleQuantity" style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', border: '1px solid black' , margin: '0', padding: '0' }}>
                     <button onClick={decreaseItemCount}>-</button>
-                    <p>{itemCount}</p>
+                    <input type="text" value={itemCount}
+                    onChange={handleItemCount}
+                    onBlur={resetItemCount}
+                    style={{ textAlign: 'center', margin: 0, padding: 0, width: '2rem'}}
+                    />
                     <button onClick={increaseItemCount}>+</button>
                 </span>
                 <button onClick={() => onClick(id, title, price, category, imageSrc, itemCount)} style={{ justifySelf: 'center'}}>Add to cart</button>
