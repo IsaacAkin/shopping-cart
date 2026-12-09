@@ -1,10 +1,10 @@
 import '../styles/styles.css';
-import { MainContent } from "./utils";
+import { MainContent } from "../components/utils.jsx";
 import { useState, useEffect } from "react";
 import { useOutletContext } from "react-router";
 
-export default function ShopHome() {
-  const [allProducts, setAllProducts] = useState(null);
+export default function Mens() {
+  const [mensClothing, setMensClothing] = useState(null);
   const [error, setError] = useState(null);
   const [loading, setLoading] = useState(true);
   const [cart, setCart] = useOutletContext();
@@ -34,7 +34,7 @@ export default function ShopHome() {
 
               const data = await response.json();
               
-              setAllProducts(data);
+              setMensClothing(data.filter(items => items.category === "men's clothing"));
           } catch (err) {
               setError(err)
           } finally {
@@ -49,10 +49,8 @@ export default function ShopHome() {
     <div className='grid-container'>
       {loading && <p>Loading...</p>}
       {error && <p>Error loading content</p>}
-      {
-        allProducts && (
-          <MainContent products={allProducts} onClick={handleCart} />
-        )
+      {!loading && !error && mensClothing &&
+        <MainContent products={mensClothing} onClick={handleCart} />
       }
     </div>
   )

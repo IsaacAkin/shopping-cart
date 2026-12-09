@@ -1,10 +1,10 @@
 import '../styles/styles.css';
-import { MainContent } from "./utils";
+import { MainContent } from "../components/utils.jsx";
 import { useState, useEffect } from "react";
 import { useOutletContext } from "react-router";
 
-export default function Jewelry() {
-  const [jewelery, setJewelery] = useState(null);
+export default function Technology() {
+  const [electronics, setElectronics] = useState(null);
   const [error, setError] = useState(null);
   const [loading, setLoading] = useState(true);
   const [cart, setCart] = useOutletContext();
@@ -34,7 +34,7 @@ export default function Jewelry() {
 
               const data = await response.json();
               
-              setJewelery(data.filter(items => items.category === "jewelery"));
+              setElectronics(data.filter(items => items.category === "electronics"));
           } catch (err) {
               setError(err)
           } finally {
@@ -49,10 +49,8 @@ export default function Jewelry() {
     <div className='grid-container'>
       {loading && <p>Loading...</p>}
       {error && <p>Error loading content</p>}
-      {
-        jewelery && (
-          <MainContent products={jewelery} onClick={handleCart} />
-        )
+      {!loading && !error && electronics &&
+        <MainContent products={electronics} onClick={handleCart} />
       }
     </div>
   )
