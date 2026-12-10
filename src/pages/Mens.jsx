@@ -12,10 +12,11 @@ export default function Mens() {
   function handleCart(id, title, price, category, image, itemCount) {
     const existingProduct = cart.find(product => product.id === id);
 
+    // sets the total price to match the cost of the item count for both new and existing items
     if(existingProduct) {
-      setCart(previous => (previous.map(product => product.id === id ? { ...product, itemCount: product.itemCount + itemCount } : product)));
+      setCart(previous => (previous.map(product => product.id === id ? { ...product, itemCount: product.itemCount + itemCount, price: product.price + (price * itemCount) } : product)));
     } else {
-      setCart(previous => ([ ...previous, { id, title, price, category, image, itemCount }]));
+      setCart(previous => ([ ...previous, { id, title, price: (price * itemCount), category, image, itemCount }]));
     }
   }
 
