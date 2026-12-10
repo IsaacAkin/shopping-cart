@@ -10,13 +10,15 @@ export default function Cart() {
   });
 
   const quantity = cart.reduce((accumulator, item) => accumulator + item.itemCount, 0);
+  const totalCost = cart.reduce((accumulator, item) => accumulator + item.price, 0);
 
+  // Total item count is recalculated upon increasing and decreasing the quantity
   function increaseItemCount(id) {
-    setCart(previous => (previous.map(product => product.id === id ? { ...product, itemCount: product.itemCount + 1 } : product)));
+    setCart(previous => (previous.map(product => product.id === id ? { ...product, itemCount: product.itemCount + 1, price: product.price + (product.price / product.itemCount) } : product)));
   }
   
   function decreaseItemCount(id) {
-    setCart(previous => (previous.map(product => product.id === id ? { ...product, itemCount: product.itemCount - 1 } : product)));
+    setCart(previous => (previous.map(product => product.id === id ? { ...product, itemCount: product.itemCount - 1, price: product.price - (product.price / product.itemCount) } : product)));
   }
 
   function removeItem(id) {
@@ -30,7 +32,8 @@ export default function Cart() {
   return (
     <div className='app'>
       <Navbar cartItems={quantity} />
-      <div className="cart">
+      <div className="cart" style={{display: 'flex'}}>
+      <div className="cart-items">
         { cart &&
           <Basket 
             products={cart}
@@ -39,6 +42,10 @@ export default function Cart() {
             onClick={removeItem}
           />
         }
+      </div>
+      <div className="cart-items-total" style={{ width: 'auto' }}>
+        <p>Total: £{Math.round((totalCost + Number.EPSILON) * 100) / 100}</p>
+      </div>
       </div>
     </div>
   )

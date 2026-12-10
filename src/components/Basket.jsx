@@ -15,6 +15,7 @@ function BasketItem({ id, title, price, itemCount, imageSrc, increaseItemCount, 
         }
     }
 
+    // Numbers are rounded to 2 decimal places
     return (
         <div className="item-card" style={{ border: '1px solid black ', padding: '10px' }}>
             <div>
@@ -22,7 +23,8 @@ function BasketItem({ id, title, price, itemCount, imageSrc, increaseItemCount, 
             </div>
             <div>
                 <p>{title}</p>
-                <p>£{price}</p>
+                <p className="base-cost">{Math.round(((price / itemCount) + Number.EPSILON) * 100) / 100}</p>
+                <p className="total-product-cost">£{Math.round((price + Number.EPSILON) * 100) / 100}</p>
                 <span className="toggleQuantity" style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', border: '1px solid black' , margin: '0', padding: '0' }}>
                     <button onClick={() => decreaseQuantity(id)}>-</button>
                     <p>{itemCount}</p>
