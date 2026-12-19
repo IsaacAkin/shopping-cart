@@ -46,6 +46,19 @@ export default function ShopHome() {
       fetchProducts();
   }, []);
 
+  // creates a cache of all products in local storage for easy information retrieval
+  useEffect(() => {
+    const cache = localStorage.getItem('cache');
+    const database = cache ? JSON.parse(cache) : null;
+
+    if (database != null) {
+      return;
+    } else {
+      localStorage.setItem('cache', JSON.stringify(allProducts));
+    }
+
+  }, [allProducts]);
+
   return (
     <div className='grid-container'>
       {loading && <p>Loading...</p>}

@@ -2,6 +2,8 @@ import { useState } from "react";
 
 function BasketItem({ id, title, price, itemCount, imageSrc, increaseItemCount, decreaseItemCount, removeItem }) {
     const [quantity, setQuantity] = useState(itemCount);
+    const cache = localStorage.getItem('cache');
+    const product = cache ? JSON.parse(cache).find(item => item.id === id) : null;
     
     function increaseQuantity(id) {
         setQuantity(quantity + 1);
@@ -23,7 +25,7 @@ function BasketItem({ id, title, price, itemCount, imageSrc, increaseItemCount, 
             </div>
             <div>
                 <p>{title}</p>
-                <p className="base-cost">{Math.round(((price / itemCount) + Number.EPSILON) * 100) / 100}</p>
+                <p className="base-cost">£{product != null && product.price}</p>
                 <p className="total-product-cost">£{Math.round((price + Number.EPSILON) * 100) / 100}</p>
                 <span className="toggleQuantity" style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', border: '1px solid black' , margin: '0', padding: '0' }}>
                     <button onClick={() => decreaseQuantity(id)}>-</button>
