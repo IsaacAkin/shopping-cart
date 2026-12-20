@@ -1,0 +1,22 @@
+header {
+    border: 2px solid black;
+    display: flex;
+    justify-content: space-between;
+    padding: 0 10px 0 10px;
+}
+
+.navbar {
+    border: 1px solid red;
+    display: flex;
+    justify-content: space-between;
+    justify-self: center;
+    align-self: center;
+}
+
+.activeLink {
+    background-color: pink;
+}
+
+.cartContainer {
+    justify-self: flex-end;
+}

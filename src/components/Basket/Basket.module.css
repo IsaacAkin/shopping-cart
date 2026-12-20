@@ -1,0 +1,21 @@
+.mainContent {
+    composes: mainContent from '../MainContent/MainContent.module.css'
+}
+
+.itemCard {
+    border: 1px solid black;
+    padding: 10px;
+}
+
+.itemCard>div {
+    width: 250px;
+    height: 250px;
+}
+
+.image {
+    composes: image from '../MainContent/MainContent.module.css';
+}
+
+.toggleQuantity {
+    composes: toggleQuantity from '../MainContent/MainContent.module.css';
+}
