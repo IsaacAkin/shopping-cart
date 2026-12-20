@@ -1,6 +1,6 @@
-import '../styles/styles.css';
-import Basket from "../components/Basket";
-import Navbar from "../components/Navbar";
+import styles from './Cart.module.css';
+import Basket from "../../components/Basket/Basket";
+import Navbar from "../../components/Navbar/Navbar";
 import { useEffect, useState } from "react";
 
 export default function Cart() {
@@ -32,7 +32,7 @@ export default function Cart() {
   return (
     <div className='app'>
       <Navbar cartItems={quantity} />
-      <div className="cart" style={{display: 'flex'}}>
+      <div className={styles.cart}>
       <div className="cart-items">
         { cart &&
           <Basket 
@@ -43,7 +43,7 @@ export default function Cart() {
           />
         }
       </div>
-      <div className="cart-items-total" style={{ width: 'auto' }}>
+      <div className={styles.total}>
         <p>Total: £{Math.round((totalCost + Number.EPSILON) * 100) / 100}</p>
       </div>
       </div>
