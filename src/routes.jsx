@@ -1,12 +1,12 @@
 import { createBrowserRouter } from "react-router";
-import Home from './pages/Home.jsx';
-import Shop from './pages/Shop.jsx';
-import ShopHome from "./pages/ShopHome.jsx";
-import Mens from './pages/Mens.jsx';
-import Womans from './pages/Womans.jsx';
-import Electronics from './pages/Electronics.jsx';
-import Jewelry from './pages/Jewelry.jsx';
-import Cart from './pages/Cart.jsx';
+import Home from './pages/Home/Home.jsx';
+import Shop from './pages/Shop/Shop.jsx';
+import ShopHome from "./pages/Shop/ShopHome.jsx";
+import Mens from './pages/Shop/Mens.jsx';
+import Womans from './pages/Shop/Womans.jsx';
+import Electronics from './pages/Shop/Electronics.jsx';
+import Jewelry from './pages/Shop/Jewelry.jsx';
+import Cart from './pages/Cart/Cart.jsx';
 
 export const router = createBrowserRouter([
     {
