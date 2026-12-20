@@ -1,8 +1,8 @@
 import { useState } from 'react';
 import { Outlet } from 'react-router';
-import Navbar from "../components/Navbar";
-import ShopNavbar from "../components/ShopNavbar";
-import '../styles/styles.css';
+import Navbar from "../../components/Navbar/Navbar";
+import ShopNavbar from "../../components/ShopNavbar/ShopNavbar";
+import styles from './Shop.module.css';
 
 export default function Shop() {
   const [cart, setCart] = useState(() => {
@@ -15,9 +15,9 @@ export default function Shop() {
   return (
     <div className="app">
       <Navbar cartItems={quantity}/>
-      <div className="shop">
+      <div className={styles.shop}>
         <ShopNavbar />
-        <div className="main-contents" style={{ border: '1px solid red'}}>
+        <div className={styles.mainContent}>
           <Outlet context={[cart, setCart]} />
         </div>
       </div>
