@@ -1,37 +1,41 @@
-.mainContent {
+/* SHOP */
+.shopContent {
     border: 2px solid red;
     display: grid;
     grid-template-columns: repeat(4, 1fr);
-    padding: 30px;
+    /* padding: 30px; */
     gap: 20px;
 }
 
 .itemCard {
     border: 1px solid black;
     padding: 10px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 7px;
 }
 
-.itemCard>div {
+.shopImage {
+    object-fit: contain;
     width: 250px;
     height: 250px;
 }
 
-.image {
-    object-fit: contain;
+.itemCard p {
+    font-size: 13px;
     width: 100%;
-    height: 100%;
+    line-height: normal;
+    margin: auto;
 }
 
-.toggleQuantity {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    border: 1px solid black;
-    margin: 0;
-    padding: 0;
+.itemCard p+p {
+    font-size: 15px;
 }
 
 .input {
+    border: none;
+    height: 70%;
     text-align: center;
     margin: 0;
     padding: 0;

@@ -1,60 +1,60 @@
 import { useState } from "react";
 import styles from './MainContent.module.css';
+import Button from '../Button/Button';
 
 function ItemCard({ id, title, price, category, imageSrc, onClick }) {
-    const [itemCount, setItemCount] = useState(1);
+    const [quantity, setQuantity] = useState(1);
 
-    function increaseItemCount() {
-        setItemCount(itemCount + 1);
+    function increaseQuantity() {
+        setQuantity(quantity + 1);
     }
     
-    function decreaseItemCount() {
-        itemCount > 1 && setItemCount(itemCount - 1);
+    function decreaseQuantity() {
+        quantity > 1 && setQuantity(quantity - 1);
     }
     
-    function handleItemCount(e) {
+    function handleQuantity(e) {
         if (isNaN(e.target.value)) return; // doesn't allow strings or symbols to be entered
         
         if (e.target.value <= 0) {
-            setItemCount(0);
+            setQuantity(0);
         } else {
-            setItemCount(Number(e.target.value));
+            setQuantity(Number(e.target.value));
         }
     }
     
-    function resetItemCount() {
+    function resetQuantity() {
         // doesn't allow an item to be added to the cart with an itemCount of 0
-        if (itemCount === 0) {
-            setItemCount(1);
+        if (quantity === 0) {
+            setQuantity(1);
         }
     }
 
     return (
         <div className={styles.itemCard}>
+            <img src={imageSrc} alt={title} className={styles.shopImage} />
+            <p>{title}</p>
+            <p>£{price}</p>
             <div>
-                <img src={imageSrc} alt={title} className={styles.image} />
+                <Button label="-" style="alterQuantity" onClick={decreaseQuantity} />
+                <input type="text" value={quantity}
+                onChange={handleQuantity}
+                onBlur={resetQuantity}
+                className={styles.input}
+                />
+                <Button label="+" style="alterQuantity" onClick={increaseQuantity} />
             </div>
-            <div>
-                <p>{title}</p>
-                <p>£{price}</p>
-                <span className={styles.toggleQuantity}>
-                    <button onClick={decreaseItemCount}>-</button>
-                    <input type="text" value={itemCount}
-                    onChange={handleItemCount}
-                    onBlur={resetItemCount}
-                    className={styles.input}
-                    />
-                    <button onClick={increaseItemCount}>+</button>
-                </span>
-                <button onClick={() => onClick(id, title, price, category, imageSrc, itemCount)} style={{ justifySelf: 'center'}}>Add to cart</button>
-            </div>
+            <Button 
+            style='addToCart'
+            onClick={() => onClick(id, title, price, category, imageSrc, quantity)}
+            />
         </div>
     )
 }
 
 export default function MainContent({ products, onClick }) {
     return (
-        <div className={styles.mainContent}>
+        <div className={styles.shopContent}>
             {
                 products.map(product => (
                     <ItemCard
