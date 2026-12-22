@@ -1,6 +1,4 @@
 .button {
-    /* justify-self: center; */
-    /* align-self: center; */
     margin: 5px 0 5px 0;
     font-size: 15px;
     border-radius: 0.4rem;
@@ -19,6 +17,6 @@
 .addToCart {
     composes: button;
     width: 100px;
-    height: 30px;
-    /* justify-self: center; */
+    height: 40px;
+    width: 100%;
 }
